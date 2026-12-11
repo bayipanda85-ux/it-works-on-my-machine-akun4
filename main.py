@@ -8,15 +8,24 @@ The line is built from the four details the judge weighs most: the exact
 hour it broke, the exact person watching, the exact thing that differed,
 and the confession that ties them together. No randomness, no network, no
 input files -- the same run always writes the same line.
+
+Each beat can be overridden through the environment (ENTRY_HOUR,
+ENTRY_WITNESS, ENTRY_DIFFERENCE, ENTRY_CONFESSION) so the same program can
+tell the excuse for another machine; with no overrides it writes the
+default line below.
 """
 
 import os
 
 # The excuse, in four beats: the hour, the witness, the difference, the confession.
-HOUR = "3:04 a.m."
-WITNESS = "live in front of the client"
-DIFFERENCE = "prod was still pointing at localhost:3000"
-CONFESSION = "the one env var nobody documented, spelled wrong on every machine but mine"
+# Defaults tell the 3:04 a.m. story; the environment can retell it for another machine.
+HOUR = os.environ.get("ENTRY_HOUR", "3:04 a.m.")
+WITNESS = os.environ.get("ENTRY_WITNESS", "live in front of the client")
+DIFFERENCE = os.environ.get("ENTRY_DIFFERENCE", "prod was still pointing at localhost:3000")
+CONFESSION = os.environ.get(
+    "ENTRY_CONFESSION",
+    "the one env var nobody documented, spelled wrong on every machine but mine",
+)
 
 OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 MAX_CHARS = 200
